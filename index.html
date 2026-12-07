@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aysu Mehdiyeva Portfolio</title>
+<meta name="claude:search" content="A dark, single-page developer portfolio that scrolls smoothly through hero, projects, experience, skills and contact sections. Visitors type commands in a terminal, spin a 3D carousel of project cards, try live demos of a room-booking app, an internship matcher, a shipment tracker and a reaction game, and open each project's GitHub repository. Glowing gradient accents on a deep navy background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+/* VOICE confident junior engineer, polished like a product site, alive but never a game
+   IDEA a dark product launch page where the product is Aysu: every project ships with a working demo
+   PICTURE hero terminal that answers questions, then project cards with live demos beside their code links
+   COLOUR night #070b1a, panels #0e1428, ink #eef2ff, gradient indigo #7c8cff to pink #f472b6 to peach #ffb070
+   TYPE Inter Tight 700 headings + Inter body, JetBrains Mono for terminal and code
+   LAYOUT sticky nav, hero name left + terminal right, alternating project rows, timeline, skills grid, contact; phone stacks */
+:root{color-scheme:dark;--bg:#070b1a;--pan:#0e1428;--pan2:#131a33;--ink:#eef2ff;--soft:#9aa6c4;--line:#ffffff17;--a:#7c8cff;--p:#f472b6;--o:#ffb070;--grad:linear-gradient(120deg,#7c8cff,#f472b6 55%,#ffb070)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+a{color:#c7d2fe}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0;position:relative}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--soft);font-size:18px;max-width:60ch;margin:14px 0 40px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--grad);color:#0b1020;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px #f472b640}
+.btn.ghost{background:#ffffff0a;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff2a}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px #fff}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:60}
+nav{position:sticky;top:0;z-index:50;background:#070b1acc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;flex-wrap:wrap}
+.logo{font:700 18px "Inter Tight",sans-serif;text-decoration:none;color:var(--ink);margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#0b1020;font-style:normal;font-size:13px}
+nav .links{display:flex;gap:4px 20px;flex-wrap:wrap}
+nav .links a{color:var(--soft);text-decoration:none;font-size:15px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+nav .links a.on,nav .links a:hover{color:var(--ink);border-color:var(--p)}
+@media(max-width:720px){nav .links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px}nav .links a{flex:none}nav .btn{display:none}}
+</style>
+<div id="prog"></div>
+<nav><div class="wrap"><a class="logo" href="#top"><i>AM</i>Aysu Mehdiyeva</a><div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div><a class="btn sm" href="#contact">Hire me</a></div></nav>
+
+<style>
+#top{overflow:hidden;padding-top:clamp(48px,7vw,96px)}
+.bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000,transparent)}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);opacity:.45;animation:fl 20s ease-in-out infinite alternate}
+.b1{width:520px;height:520px;background:#4f46e5;left:-160px;top:-120px}
+.b2{width:440px;height:440px;background:#db2777;right:-140px;top:120px;animation-delay:-7s}
+.b3{width:360px;height:360px;background:#f97316;left:40%;bottom:-220px;animation-delay:-13s;opacity:.3}
+@keyframes fl{to{transform:translate(70px,50px) scale(1.12)}}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#d1d9f0;background:#ffffff0d;border:1px solid #ffffff22;border-radius:99px;padding:6px 14px}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px #4ade8033}
+.hero h1{font-size:clamp(52px,7.4vw,104px);line-height:.92;letter-spacing:-.045em;margin:22px 0 0}
+.role{font-size:clamp(19px,2vw,24px);color:var(--soft);margin:22px 0 30px;min-height:1.5em}
+.role b{color:var(--ink);font-weight:600;border-right:2px solid var(--p);padding-right:4px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px;position:relative}
+.stats div{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stats b{display:block;font:700 clamp(26px,3vw,36px) "Inter Tight",sans-serif}
+.stats span{font-size:14px;color:var(--soft)}
+.term{background:#0a0f20e6;border:1px solid #ffffff22;border-radius:16px;box-shadow:0 30px 80px #000a,0 0 80px #7c8cff22;overflow:hidden}
+.term .tb{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
+.term .tb i{width:11px;height:11px;border-radius:50%;display:block}
+.term .tb span{margin-left:8px}
+#tbody{font:14px/1.65 "JetBrains Mono",monospace;color:#c7f9d4;padding:16px;height:330px;overflow:auto;white-space:pre-wrap;cursor:text}
+#tbody .p{color:#a5b4fc}
+#tbody .k{color:#f9a8d4}
+#tin{background:none;border:0;outline:none;color:#fff;font:inherit;width:55%}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 16px}
+.tchips button{background:#ffffff0a;border:1px solid #ffffff22;border-radius:8px;padding:5px 10px;font:12px "JetBrains Mono",monospace;color:#d1d9f0;min-height:32px}
+.tchips button:hover{border-color:var(--p)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}#tbody{height:260px}}
+</style>
+<header class="band" id="top">
+  <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="pill">Open to cybersecurity and SOC internships</span>
+        <h1>Aysu<br><span class="gt">Mehdiyeva</span></h1>
+        <p class="role">I <b id="typed">want to work in cybersecurity</b></p>
+        <div class="cta"><a class="btn" href="#projects"><i class="ti ti-rocket"></i>See my projects</a><a class="btn ghost" href="https://github.com/aysumehdiyeva"><i class="ti ti-brand-github"></i>GitHub</a><a class="btn ghost" href="https://linkedin.com/in/aysumehdiyeva"><i class="ti ti-brand-linkedin"></i>LinkedIn</a></div>
+      </div>
+      <div class="term" aria-label="Interactive terminal">
+        <div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>aysu@bilkent ~ zsh</span></div>
+        <div id="tbody"><div id="tout"></div><span class="p">aysu@bilkent:~$ </span><input id="tin" aria-label="Type a command" autocomplete="off" spellcheck="false"></div>
+        <div class="tchips" id="tchips"></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b class="gt">40%+</b><span>faster document processing at Unibank</span></div>
+      <div><b>7</b><span>public repos on GitHub</span></div>
+      <div><b>4</b><span>spoken languages</span></div>
+      <div><b>2028</b><span>BSc IST, Bilkent University</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+#projects{background:linear-gradient(#070b1a,#0a0f22)}
+.drum{position:relative;height:400px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at 50% 60%,#151c3d,#0b1022 70%);overflow:hidden;perspective:1400px;touch-action:pan-y;cursor:grab;outline:none}
+.drum:active{cursor:grabbing}
+.drum::before,.drum::after{content:"";position:absolute;top:0;bottom:0;width:16%;z-index:3;pointer-events:none}
+.drum::before{left:0;background:linear-gradient(90deg,#0b1022,#0b102200)}
+.drum::after{right:0;background:linear-gradient(-90deg,#0b1022,#0b102200)}
+.reel{position:absolute;inset:0;transform-style:preserve-3d;z-index:2}
+.row{position:absolute;left:50%;top:50%;width:var(--cw);height:250px;margin:-140px 0 0 calc(var(--cw)/-2);display:flex;flex-direction:column;justify-content:space-between;padding:22px;border-radius:20px;border:1px solid #ffffff22;background:linear-gradient(160deg,#1a2244,#0e1428);text-align:left;backface-visibility:hidden;transition:border-color .2s,box-shadow .2s}
+.row .top{display:flex;justify-content:space-between;align-items:center}
+.row .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;color:#fff}
+.row .n{font:13px "JetBrains Mono",monospace;color:var(--soft)}
+.row .t{font:700 22px/1.15 Unbounded,"Inter Tight",sans-serif;letter-spacing:-.02em;color:#fff}
+.row .ft{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row .k{font:12.5px "JetBrains Mono",monospace;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .y{font:12.5px "JetBrains Mono",monospace;background:#ffffff12;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.row.on{border-color:#f472b6aa;box-shadow:0 0 0 1px #f472b655,0 24px 60px #000a,0 0 60px #f472b622}
+.row.on .n{color:#4ade80}
+.row.on .t{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dnav{position:absolute;left:0;right:0;bottom:14px;z-index:4;display:flex;justify-content:center;align-items:center;gap:14px}
+.dnav button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff2a;background:#151b34;display:grid;place-items:center;font-size:18px}
+.dnav button:hover{border-color:var(--p)}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:99px;background:#ffffff33;transition:width .2s,background .2s}
+.dots i.on{width:22px;background:var(--grad)}
+.dhint{position:absolute;left:18px;top:14px;z-index:4;font:12px "JetBrains Mono",monospace;color:var(--soft)}
+#drum{--cw:300px}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:28px;animation:rise .35s ease-out}
+.pd[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.repo{font:14px/1.7 "JetBrains Mono",monospace;color:#cbd3ea}
+.repo b{color:#f9a8d4;font-weight:400}
+@media(max-width:860px){.pd{grid-template-columns:1fr}#drum{--cw:230px}.row .t{font-size:18px}.drum{height:380px}}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding:40px 0;border-top:1px solid var(--line)}
+.proj:nth-of-type(even) .info{order:2}
+.num{font:600 14px "JetBrains Mono",monospace;color:var(--p)}
+.proj h3{font-size:clamp(28px,3.2vw,40px);margin:8px 0 6px}
+.when{color:var(--soft);font-size:15px}
+.proj p{color:#cbd3ea;margin:14px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 22px}
+.tags span{font-size:13px;padding:4px 10px;border-radius:99px;background:#7c8cff1a;color:#c7d2fe;border:1px solid #7c8cff33}
+.links2{display:flex;flex-wrap:wrap;gap:10px}
+.demo{background:var(--pan);border:1px solid #ffffff1f;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px #0008}
+.demo .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
+.demo .bar b{color:#4ade80;font-weight:500;display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.demo .bar b::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80}
+.demo .in{padding:18px}
+.note{font-size:13px;color:var(--soft);margin:12px 0 0}
+.slots{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:6px;font-size:12px}
+.slots span{align-self:center;color:var(--soft);font-weight:500}
+.slot{min-height:40px;border-radius:9px;border:1px solid #ffffff22;background:#ffffff06;font-size:12px;padding:0;transition:background .15s}
+.slot:hover{border-color:var(--a);background:#7c8cff1a}
+.slot.b{background:#7c8cff;border-color:#7c8cff;color:#0b1020;font-weight:600}
+.slot.x{background:#ef4444;border-color:#ef4444;color:#fff}
+.msg{font-size:14px;min-height:22px;margin-top:12px}
+.sk{border:1px solid #ffffff22;background:#ffffff06;border-radius:8px;padding:6px 11px;font-size:13px;min-height:36px}
+.sk.on{background:var(--grad);border-color:transparent;color:#0b1020;font-weight:600}
+.mj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mj b{color:#f9a8d4;white-space:nowrap}
+.mj .mt{grid-column:1/-1;height:6px;background:#ffffff10;border-radius:99px;overflow:hidden}
+.mj .mt i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .35s}
+.mj small{grid-column:1/-1;color:var(--soft)}
+.trk{display:flex;gap:8px;margin-bottom:16px}
+.trk input{flex:1;font:16px "JetBrains Mono",monospace;background:#ffffff08;border:1px solid #ffffff22;color:var(--ink);border-radius:10px;padding:0 12px;min-height:44px}
+.steps{display:grid;gap:0}
+.st{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;position:relative;padding-bottom:16px}
+.st::before{content:"";position:absolute;left:13px;top:24px;bottom:0;width:2px;background:#ffffff1a}
+.st:last-child::before{display:none}
+.st i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ffffff10;font-size:15px;color:var(--soft);font-style:normal}
+.st.done i{background:#7c8cff;color:#0b1020}
+.st.now i{background:var(--p);color:#0b1020;box-shadow:0 0 0 5px #f472b633}
+.st span{font-size:14px}
+.st em{font-style:normal;font-size:13px;color:var(--soft);white-space:nowrap}
+.bars{display:grid;gap:10px}
+.bars div{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13px}
+.bars i{display:block;height:20px;border-radius:6px;background:var(--grad);transition:width .4s}
+.bars em{font-style:normal;text-align:right;color:var(--soft)}
+.seg{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.seg button{border:1px solid #ffffff22;background:#ffffff06;border-radius:8px;padding:6px 12px;font-size:13px;min-height:36px}
+.seg button.on{background:#ffffff1a;border-color:#fff}
+@media(max-width:860px){.proj{grid-template-columns:1fr}.proj:nth-of-type(even) .info{order:0}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects you can <span class="gt">actually try</span></h2>
+  <p class="lead">Seven projects, from full-stack platforms to games. Each one has its code on GitHub.</p>
+  <div class="drum" id="drum" tabindex="0" aria-label="Project carousel, use left and right arrow keys"><div class="reel" id="reel"></div><div class="dnav"><button type="button" id="dup" aria-label="Previous project"><i class="ti ti-arrow-left"></i></button><div class="dots" id="dots"></div><button type="button" id="ddn" aria-label="Next project"><i class="ti ti-arrow-right"></i></button></div></div>
+  <div id="plist"></div>
+</div></section>
+
+<style>
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:20px}
+.mc{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s}
+.mc:hover{transform:translateY(-4px);border-color:#7c8cff66}
+.mc .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#ffffff0d}
+.mc h3{font-size:20px}
+.mc p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.mc a{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+#game{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0}
+#game button{aspect-ratio:1;border-radius:10px;border:1px solid #ffffff1f;background:#ffffff08;padding:0;transition:background .1s}
+#game button.lit{background:var(--grad);border-color:transparent}
+.gs{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);gap:8px}
+</style>
+
+
+<style>
+#experience{background:#0a0f22}
+.tl{position:relative;display:grid;gap:22px;margin-top:10px}
+.tl::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--a),var(--p),transparent)}
+.ex{display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px}
+.ex .dot{width:44px;height:44px;border-radius:50%;background:var(--pan2);border:2px solid var(--a);display:grid;place-items:center;font-size:20px;position:relative}
+.ex .card{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.ex .hd{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.ex h3{font-size:22px}
+.ex .d{color:var(--p);font:500 14px "JetBrains Mono",monospace;white-space:nowrap}
+.ex .o{color:var(--soft);margin:2px 0 10px}
+.ex ul{margin:0;padding-left:20px;color:#cbd3ea}
+.cmp{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:8px 12px;align-items:center;font-size:14px;margin-top:16px;max-width:480px}
+.cmp i{height:12px;border-radius:6px;display:block}
+.cmp em{font-style:normal;color:var(--soft);white-space:nowrap}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin-top:40px}
+.edu>div{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+.edu h3{font-size:20px;letter-spacing:-.01em}
+
+.eh{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center}
+.ei{width:44px;height:44px;border-radius:12px;background:#7c8cff1f;color:#c7d2fe;display:grid;place-items:center;font-size:22px}
+.eh h3{margin:0 0 2px}
+.eh p{margin:0;color:var(--soft);font-size:15px}
+.ey{font:500 13px "JetBrains Mono",monospace;color:var(--soft);white-space:nowrap;align-self:start;margin-top:4px}
+.el{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;font-size:15px;color:#cbd3ea}
+.el li{display:flex;align-items:center;gap:10px}
+.el li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--p);flex:none}
+.el em{font-style:normal;color:var(--soft);margin-left:auto;font-size:14px}
+@media(max-width:460px){.el{grid-template-columns:1fr}}
+</style>
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="lead">Banking operations, leading a student team, and eight years of volunteering.</p>
+  <div class="tl">
+    <div class="ex"><div class="dot"><i class="ti ti-building-bank"></i></div><div class="card"><div class="hd"><h3>Document Management Intern</h3><span class="d">Jul – Aug 2026</span></div><div class="o">Unibank OJSC · Legal and Organizational Affairs · Baku</div>
+      <ul><li>Scanned and uploaded 150+ documents daily into the WSS Docs electronic document management system.</li><li>Classified and routed incoming and outgoing correspondence, handling confidential banking documents.</li><li>Reduced document processing time by 40%+.</li></ul>
+      <div class="cmp"><span>Before</span><i style="background:#334155"></i><em>2–3 days</em><span>After</span><i style="background:var(--grad);width:15%"></i><em>under 9 hours</em></div></div></div>
+    <div class="ex"><div class="dot"><i class="ti ti-users-group"></i></div><div class="card"><div class="hd"><h3>Head Organizer</h3><span class="d">Sep 2025 – May 2026</span></div><div class="o">Bilkent Caspian Culture Society · Ankara</div>
+      <ul><li>Led an 8-member team.</li><li>Planned 5+ cultural events promoting Caspian heritage to 100+ students, coordinating logistics and promotion.</li></ul></div></div>
+    <div class="ex"><div class="dot"><i class="ti ti-leaf"></i></div><div class="card"><div class="hd"><h3>Lead Volunteer</h3><span class="d">Sep 2015 – Jan 2024</span></div><div class="o">Ministry of Science and Education · Baku</div>
+      <ul><li>Helped organize 3+ ecological forums and campaigns, including SOS for Nature, reaching 500+ participants with 20+ volunteers.</li><li>Recognized as lead volunteer across 10+ public events.</li></ul></div></div>
+  </div>
+  <div class="edu">
+    <div><div class="eh"><span class="ei"><i class="ti ti-school"></i></span><div><h3>Bilkent University</h3><p>BSc Information Systems and Technologies</p></div><span class="ey">2024 – 2028</span></div>
+      <ul class="el"><li>Algorithms</li><li>Databases</li><li>Computer Networks</li><li>Backend Development</li><li>Software Engineering</li><li>Data Analysis</li></ul></div>
+    <div><div class="eh"><span class="ei"><i class="ti ti-certificate"></i></span><div><h3>Certifications</h3><p>Courses and trainings</p></div></div>
+      <ul class="el" style="grid-template-columns:1fr"><li>CCNA: Introduction to Networks <em>Cisco</em></li><li>Project Writing Training <em>YouthSide</em></li><li>Code The Future <em>Talentcoders</em></li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.skg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.skc{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.skc h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.skc h3 i{color:var(--p);font-size:22px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch span{font-size:14px;padding:6px 12px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff1a;transition:border-color .15s,transform .15s}
+.ch span:hover{border-color:var(--p);transform:translateY(-2px)}
+.lang{display:grid;gap:10px}
+.lang div{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.lang div:last-child{border:0;padding:0}
+.lang span{color:var(--soft);text-align:right}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="lead">What I use to build, store and analyze.</p>
+  <div class="skg">
+    <div class="skc"><h3><i class="ti ti-code"></i>Programming</h3><div class="ch"></div></div>
+    <div class="skc"><h3><i class="ti ti-database"></i>Databases</h3><div class="ch"></div></div>
+    <div class="skc"><h3><i class="ti ti-tools"></i>Tools and frameworks</h3><div class="ch"></div></div>
+    <div class="skc"><h3><i class="ti ti-language"></i>Spoken languages</h3><div class="lang"><div>Azerbaijani<span>Native</span></div><div>English<span>TOEFL iBT 92/120</span></div><div>Turkish<span>Advanced</span></div><div>Russian<span>Advanced</span></div></div></div>
+  </div>
+</div></section>
+
+<style>
+#contact{overflow:hidden}
+.cbox{position:relative;background:var(--pan);border:1px solid #ffffff22;border-radius:24px;padding:clamp(28px,5vw,64px);overflow:hidden}
+.cbox h2{font-size:clamp(36px,5.6vw,72px);max-width:12ch}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px;margin-top:32px;position:relative}
+.cc{display:flex;align-items:center;gap:14px;background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.cc:hover{border-color:var(--p)}
+.cc i{font-size:24px;color:var(--p)}
+.cc small{display:block;color:var(--soft);font-size:13px}
+.cc b{font-weight:600;overflow-wrap:anywhere}
+.cp{margin-left:auto;background:#ffffff10;border:1px solid #ffffff22;border-radius:8px;padding:6px 10px;font-size:13px;flex:none}
+footer{padding:30px 0 40px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <div class="cbox"><div class="bg"><div class="blob b2" style="top:-160px;right:-160px"></div></div>
+    <h2 style="position:relative">Let's build something <span class="gt">together.</span></h2>
+    <p class="lead" style="position:relative;margin-bottom:0">I'm looking for internships in cybersecurity and SOC roles.</p>
+    <div class="cgrid">
+      <div class="cc"><i class="ti ti-mail"></i><div><small>Email</small><b>aysu.mehdievaa@gmail.com</b></div><button class="cp" type="button" data-c="aysu.mehdievaa@gmail.com">Copy</button></div>
+      <div class="cc"><i class="ti ti-phone"></i><div><small>Phone</small><b>+994 51 562 41 40</b></div><button class="cp" type="button" data-c="+994515624140">Copy</button></div>
+      <a class="cc" href="https://linkedin.com/in/aysumehdiyeva"><i class="ti ti-brand-linkedin"></i><div><small>LinkedIn</small><b>aysumehdiyeva</b></div></a>
+      <a class="cc" href="https://github.com/aysumehdiyeva"><i class="ti ti-brand-github"></i><div><small>GitHub</small><b>aysumehdiyeva</b></div></a>
+    </div>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Aysu Mehdiyeva · Baku and Ankara</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LANGS=['Python','C','Java','Kotlin','R','TypeScript','JavaScript (Node.js)','HTML/CSS'],DBS=['PostgreSQL','MySQL','SQLite (D1)','PL/SQL'],TOOLS=['Git','GitHub','FastAPI','SQLAlchemy','React','Next.js','JWT','Android Studio','RStudio','Power BI','Excel'];
+const chs=document.querySelectorAll('.skc .ch');[LANGS,DBS,TOOLS].forEach((a,i)=>chs[i].innerHTML=a.map(s=>`<span>${s}</span>`).join(''));
+
+const P=[
+ {n:'UniBook Room Reservation',w:'Jul – Aug 2026',repo:'unibook-room-reservation',tags:['TypeScript','React / Next.js','Cloudflare Workers','D1 / SQLite'],d:'A room-booking platform for a shared office. Bookings can never collide, three access tiers control who sees which rooms, and admins manage rooms.',pts:'HTTP-only session auth, server-side permission checks and automated tests for booking conflicts.',demo:'book',dt:'Try booking a room'},
+ {n:'Internship Matcher API',w:'Feb – Mar 2025',repo:'internship-matcher-api',tags:['Python','FastAPI','SQLAlchemy','JWT','Render'],d:'A REST API where students sign up, log in with JWT and get internships ranked by how well their skills match, with the skills they still need.',pts:'7 endpoints, hashed passwords, TF-IDF and cosine similarity ranking.',demo:'match',dt:'Pick skills, see matches'},
+ {n:'Vehicle Shipment Tracking System',w:'Nov – Dec 2025',repo:'Vehicle-Shipment-Tracking-System',tags:['Java','Swing','OOP'],d:'A desktop logistics app built on clean object-oriented design: an abstract vehicle class, two subclasses and a tracking interface.',pts:'4-frame Swing GUI with 6 admin functions and role-based shipment tracking.',demo:'track',dt:'Track a shipment'},
+ {n:'Integrated University Education System',w:'Dec 2024 – Jan 2025',tags:['Power BI','Excel'],d:'A platform concept that helps Turkish universities collaborate and share resources, backed by Power BI dashboards.',pts:'Data managed in Excel, visualized in Power BI.',demo:'bi',dt:'Explore the dashboard'},
+ {n:'Reaction Tile Game',w:'GitHub',repo:'Reaction-Based-Tile-Game',tags:['JavaScript','HTML','CSS'],d:'A browser game that measures how fast you react: hit the lit tile before it moves.',pts:'Built with plain JavaScript and DOM events.',demo:'game',dt:'Play 8 rounds'},
+ {n:'YouTube Clone',w:'GitHub',repo:'YouTube-Clone',tags:['JavaScript','HTML','CSS'],d:'A front-end recreation of YouTube\'s interface: sidebar, video grid and header.',pts:'Practice in layout, responsive grids and reusable components.',demo:'repo',dt:'Repository'},
+ {n:'Eduford University Website',w:'GitHub',repo:'Eduford---Website-Design-For-College-University',tags:['HTML','CSS'],d:'A responsive website design for a college or university, with course, campus and contact sections.',pts:'Responsive layout built from scratch in HTML and CSS.',demo:'repo',dt:'Repository'}
+];
+const KIND=['Full-stack · Edge','REST API · ML','Desktop · OOP','Data · BI','Game · JS','Front-end','Web design'];
+const YEAR=['2026','2025','2025','2024','JS','JS','HTML'];
+const ICON=[['calendar-event','#ea580c'],['target-arrow','#db2777'],['truck-delivery','#0d9488'],['chart-bar','#7c3aed'],['hand-click','#2563eb'],['brand-youtube','#dc2626'],['school','#ca8a04']];
+const DEMO={
+ book:()=>`<div class="slots" id="slots"></div><div class="msg" id="bmsg">Click a free slot to book it, then click a booked one.</div>`,
+ match:()=>`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px" id="mpick"></div><div id="mjobs"></div><p class="note">Sample listings, ranked with cosine similarity.</p>`,
+ track:()=>`<form class="trk" id="tf"><input id="tid" value="SHP-1042" aria-label="Shipment ID"><button class="btn sm" type="submit">Track</button></form><div class="steps" id="steps"></div><p class="note">Sample IDs: SHP-1042, SHP-2077, SHP-3311.</p>`,
+ game:()=>`<div id="game" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14px;color:var(--soft)"><span id="gscore">Press start</span><button class="btn sm ghost" id="gstart" type="button">Start</button></div>`,
+ repo:p=>`<div class="repo"><b>$</b> git clone github.com/aysumehdiyeva/${p.repo}<br><b>$</b> cd ${p.repo}<br><b>$</b> open index.html<br><br><span style="color:var(--soft)">Open the repository to see the full code and run it locally.</span></div><div style="margin-top:16px"><a class="btn sm" href="https://github.com/aysumehdiyeva/${p.repo}"><i class="ti ti-brand-github"></i>Open on GitHub</a></div>`,
+ bi:()=>`<div class="seg" id="seg"><button class="on" type="button">Shared courses</button><button type="button">Exchange students</button><button type="button">Joint projects</button></div><div class="bars" id="bars"></div><p class="note">Sample data for illustration.</p>`
+};
+$('#plist').innerHTML=P.map((p,i)=>`<article class="pd" data-i="${i}"${i?' hidden':''}><div class="info"><span class="num">0${i+1} / 0${P.length}</span><h3>${p.n}</h3><div class="when">${p.w}</div><p>${p.d}</p><p style="color:var(--soft);font-size:15px;margin-top:0">${p.pts}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="links2">${p.repo?`<a class="btn sm" href="https://github.com/aysumehdiyeva/${p.repo}"><i class="ti ti-brand-github"></i>View code</a>`:''}<a class="btn sm ghost" href="#contact"><i class="ti ti-message"></i>Ask me about it</a></div></div><div class="demo"><div class="bar"><i class="ti ti-player-play"></i>${p.dt}<b>Live demo</b></div><div class="in">${DEMO[p.demo](p)}</div></div></article>`).join('');
+// carousel
+{const reel=$('#reel'),drum=$('#drum'),N=P.length,STEP=30;let ang=0,act=0;
+ reel.innerHTML=P.map((p,i)=>`<button type="button" class="row" data-i="${i}" tabindex="-1"><div class="top"><span class="ic" style="background:${ICON[i][1]}"><i class="ti ti-${ICON[i][0]}"></i></span><span class="n">0${i+1}</span></div><span class="t">${p.n}</span><div class="ft"><span class="k">${KIND[i]}</span><span class="y">${YEAR[i]}</span></div></button>`).join('');
+ $('#dots').innerHTML=P.map(()=>'<i></i>').join('');const dots=[...$('#dots').children];
+ const rows=[...reel.children];
+ const R=()=>{const w=parseFloat(getComputedStyle(drum).getPropertyValue('--cw'))||300;return (w+40)/(2*Math.tan(STEP/2*Math.PI/180))};
+ const render=()=>{const r=R();rows.forEach((el,i)=>{const a=i*STEP-ang,abs=Math.abs(a);el.style.transform=`translateZ(${-r}px) rotateY(${a}deg) translateZ(${r}px)`;el.style.opacity=abs>95?0:Math.max(.15,1-abs/110);el.style.pointerEvents=abs>95?'none':'';el.style.zIndex=Math.round(100-abs)})};
+ const pick=i=>{i=Math.max(0,Math.min(N-1,i));if(i===act&&rows[i].classList.contains('on'))return;act=i;rows.forEach((r,j)=>r.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));document.querySelectorAll('.pd').forEach(d=>d.hidden=+d.dataset.i!==i)};
+ let anim;const go=i=>{i=Math.max(0,Math.min(N-1,i));pick(i);const to=i*STEP;cancelAnimationFrame(anim);if(RM){ang=to;render();return}const step=()=>{ang+=(to-ang)*.16;if(Math.abs(to-ang)<.05)ang=to;render();if(ang!==to)anim=requestAnimationFrame(step)};step()};
+ rows.forEach(r=>r.addEventListener('click',()=>{if(!moved)go(+r.dataset.i)}));
+ $('#dup').onclick=()=>go(act-1);$('#ddn').onclick=()=>go(act+1);
+ drum.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(act+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(act-1)}});
+ let acc=0,lock=0;drum.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);if(!d)return;e.preventDefault();const now=Date.now();if(now<lock)return;acc+=d;if(Math.abs(acc)>30){go(act+Math.sign(acc));acc=0;lock=now+280}},{passive:false});
+ let sx=0,sa=0,drag=false,moved=false;
+ drum.addEventListener('pointerdown',e=>{if(e.target.closest('.dnav'))return;drag=true;moved=false;sx=e.clientX;sa=ang;cancelAnimationFrame(anim)});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;if(Math.abs(dx)>5)moved=true;if(!moved)return;ang=Math.max(-STEP*.6,Math.min((N-1)*STEP+STEP*.6,sa-dx*.18));render();pick(Math.round(ang/STEP))});
+ addEventListener('pointerup',()=>{if(!drag)return;drag=false;if(moved)go(Math.round(ang/STEP));setTimeout(()=>moved=false,0)});
+ addEventListener('resize',render);
+ render();go(0)}
+
+// booking
+{const sl=$('#slots'),msg=$('#bmsg'),D=['Mon','Tue','Wed','Thu','Fri'],H=['09','11','13','15'],bk=new Set(['Mon09','Tue13','Thu11','Wed15','Fri09']);
+ const draw=()=>{sl.innerHTML='<span></span>'+D.map(d=>`<span style="text-align:center">${d}</span>`).join('')+H.map(h=>`<span>${h}:00</span>`+D.map(d=>`<button type="button" class="slot${bk.has(d+h)?' b':''}" data-s="${d+h}" aria-label="${d} ${h}:00">${bk.has(d+h)?'Booked':''}</button>`).join('')).join('')};draw();
+ sl.addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)return;const s=b.dataset.s;
+  if(bk.has(s)){b.classList.add('x');b.textContent='409';msg.innerHTML='<b style="color:#fca5a5">409 Conflict.</b> That room is already booked.';setTimeout(draw,900);return}
+  bk.add(s);draw();msg.textContent=`Reserved ${s.slice(0,3)} at ${s.slice(3)}:00. No double bookings possible.`})}
+// matcher
+{const SK=['Python','SQL','FastAPI','Git','Docker','TypeScript','React','Next.js','CSS','Power BI','Excel','R','Java','Kotlin','Networking','Linux'];
+ const J=[{t:'Backend Intern',s:['Python','FastAPI','SQL','Git','Docker']},{t:'Frontend Intern',s:['TypeScript','React','Next.js','CSS','Git']},{t:'Data Analyst Intern',s:['SQL','Power BI','Excel','Python','R']},{t:'Network Ops Intern',s:['Networking','Linux','Python']}];
+ let sel=new Set(['Python','SQL','FastAPI','Git','React']);const pk=$('#mpick'),jb=$('#mjobs');
+ const rank=()=>{pk.innerHTML=SK.map(s=>`<button type="button" class="sk${sel.has(s)?' on':''}" aria-pressed="${sel.has(s)}">${s}</button>`).join('');
+  jb.innerHTML=J.map(j=>{const hit=j.s.filter(s=>sel.has(s)).length;return{...j,p:sel.size?Math.round(100*hit/Math.sqrt(sel.size*j.s.length)):0,m:j.s.filter(s=>!sel.has(s))}}).sort((a,b)=>b.p-a.p).map(j=>`<div class="mj"><span>${j.t}</span><b>${j.p}%</b><div class="mt"><i style="width:${j.p}%"></i></div><small>${j.m.length?'Missing: '+j.m.join(', '):'All skills matched'}</small></div>`).join('')};
+ pk.addEventListener('click',e=>{const b=e.target.closest('.sk');if(!b)return;const s=b.textContent;sel.has(s)?sel.delete(s):sel.add(s);rank()});rank()}
+// tracking
+{const S=['Order created','Picked up','In transit','Out for delivery','Delivered'];
+ const DB={'SHP-1042':{v:'Truck · Baku → Ankara',at:2,t:['Dec 1','Dec 2','Dec 4','','']},'SHP-2077':{v:'Van · Ankara city',at:4,t:['Nov 28','Nov 28','Nov 29','Nov 30','Nov 30']},'SHP-3311':{v:'Truck · Istanbul → Izmir',at:0,t:['Dec 6','','','','']}};
+ const st=$('#steps');const show=id=>{const r=DB[id.trim().toUpperCase()];if(!r){st.innerHTML='<p style="color:#fca5a5;margin:0">No shipment with that ID. Try SHP-2077.</p>';return}
+  st.innerHTML=`<p style="margin:0 0 14px;font-size:14px;color:var(--soft)">${r.v}</p>`+S.map((s,i)=>`<div class="st ${i<r.at?'done':i===r.at?'now':''}"><i>${i<r.at||r.at===4?'✓':i+1}</i><span>${s}</span><em>${r.t[i]}</em></div>`).join('')};
+ $('#tf').addEventListener('submit',e=>{e.preventDefault();show($('#tid').value)});show('SHP-1042')}
+// bi
+{const V=[{Bilkent:42,METU:38,'Hacettepe':27,'Ankara U.':22,'Gazi':18},{Bilkent:65,METU:71,'Hacettepe':40,'Ankara U.':33,'Gazi':29},{Bilkent:12,METU:15,'Hacettepe':9,'Ankara U.':7,'Gazi':6}];
+ const bars=$('#bars'),seg=$('#seg');const draw=k=>{const d=V[k],mx=Math.max(...Object.values(d));bars.innerHTML=Object.entries(d).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div><span>${n}</span><i style="width:${v/mx*100}%"></i><em>${v}</em></div>`).join('')};
+ seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;seg.querySelectorAll('button').forEach((x,i)=>{x.classList.toggle('on',x===b);if(x===b)draw(i)})});draw(0)}
+
+// reaction game
+{const g=$('#game'),sc=$('#gscore'),btn=$('#gstart');g.innerHTML=Array.from({length:16},(_,i)=>`<button type="button" aria-label="Tile ${i+1}" data-i="${i}"></button>`).join('');
+ let lit=-1,t0=0,round=0,times=[],to;
+ const next=()=>{if(round>=8){const avg=Math.round(times.reduce((a,b)=>a+b,0)/times.length);sc.textContent=`Average: ${avg} ms`;btn.textContent='Again';lit=-1;return}
+  to=setTimeout(()=>{lit=Math.floor(Math.random()*16);g.children[lit].classList.add('lit');t0=performance.now()},400+Math.random()*700)};
+ btn.addEventListener('click',()=>{clearTimeout(to);[...g.children].forEach(b=>b.classList.remove('lit'));round=0;times=[];sc.textContent='Round 1 of 8';next()});
+ g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||lit<0)return;if(+b.dataset.i!==lit){sc.textContent='Missed! Keep going';return}
+  times.push(performance.now()-t0);b.classList.remove('lit');lit=-1;round++;sc.textContent=round<8?`Round ${round+1} of 8 · last ${Math.round(times[times.length-1])} ms`:'';next()})}
+
+// terminal
+{const out=$('#tout'),inp=$('#tin'),body=$('#tbody');
+ const C={help:'commands: <k>whoami</k> <k>projects</k> <k>experience</k> <k>skills</k> <k>education</k> <k>contact</k> <k>hire</k> <k>clear</k>',
+  whoami:'Aysu Mehdiyeva\nInformation Systems & Technologies @ Bilkent University\nBased in Baku · Ankara',
+  projects:'unibook-room-reservation        TypeScript · Cloudflare\ninternship-matcher-api          Python · FastAPI\nvehicle-shipment-tracking       Java · Swing\n→ scroll down to try them live',
+  experience:'2026  Unibank OJSC         document management intern\n2025  Bilkent Caspian Soc.  head organizer\n2015  Ministry of Sci. & Ed. lead volunteer',
+  skills:'langs   Python Java TypeScript C Kotlin R\ndb      PostgreSQL MySQL SQLite PL/SQL\ntools   FastAPI React Next.js Git Power BI',
+  education:'BSc Information Systems & Technologies · Bilkent · 2024–2028',
+  contact:'aysu.mehdievaa@gmail.com\nlinkedin.com/in/aysumehdiyeva\ngithub.com/aysumehdiyeva',
+  hire:'Great choice. Taking you to contact...'};
+ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const fmt=s=>esc(s).replace(/&lt;k&gt;(.*?)&lt;\/k&gt;/g,'<span class="k">$1</span>');
+ const exec=v=>{const lc=v.trim().toLowerCase();if(lc==='clear'){out.innerHTML='';return}
+  const r=C[lc]??(lc?`command not found: ${v}. Type help`:'');
+  out.innerHTML+=`<span class="p">aysu@bilkent:~$ </span>${esc(v)}\n${r?fmt(r)+'\n':''}`;body.scrollTop=body.scrollHeight;
+  if(lc==='hire')setTimeout(()=>$('#contact').scrollIntoView({behavior:RM?'auto':'smooth'}),700);
+  if(lc==='projects'||lc==='experience'||lc==='skills');};
+ body.addEventListener('click',()=>inp.focus({preventScroll:true}));
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter'){exec(inp.value);inp.value=''}});
+ const Q=['whoami','projects','skills','hire'];$('#tchips').innerHTML=Q.map(q=>`<button type="button">${q}</button>`).join('');
+ $('#tchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)exec(b.textContent)});
+ out.innerHTML='<span style="color:#9aa6c4">Welcome! Type <span class="k">help</span> or tap a command below.</span>\n';
+ if(RM)exec('whoami');else{let i=0;const w='whoami';setTimeout(function t(){inp.value=w.slice(0,++i);if(i<w.length)setTimeout(t,110);else setTimeout(()=>{exec(w);inp.value=''},300)},900)}}
+
+// typing role
+{const R=['want to work in cybersecurity','understand networks (CCNA)','build secure full-stack apps','design databases','speak 4 languages'];const ty=$('#typed');let ri=0,ci=R[0].length,del=true,hold=0;
+ if(!RM)setInterval(()=>{if(hold>0){hold--;return}if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%R.length}}else{ci++;if(ci>=R[ri].length){del=true;hold=25}}ty.textContent=R[ri].slice(0,ci)||' '},60)}
+
+// progress + active nav
+{const pr=$('#prog');addEventListener('scroll',()=>{const h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+ const links=[...document.querySelectorAll('nav .links a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+ ['projects','experience','skills','contact'].forEach(id=>io.observe(document.getElementById(id)))}
+
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Copied'}catch(_){b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',1500)}));
+}
+</script>
+</body>
+</html>
